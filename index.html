@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"> <!-- niet vindbaar via zoekmachines -->
+<meta name="theme-color" content="#0b0f14">
 <title>Oefenmailbox</title>
 <style>
   :root { --bg:#0b0f14; --kaart:#171d26; --rand:#293240; --tekst:#eef2f6; --grijs:#8c99aa; --accent:#e85a7a; }
@@ -51,7 +52,7 @@
     <div class="kop">
       <h1>Ana heeft je een privébericht gestuurd 💌 (verloopt vandaag)</h1>
       <div class="afzender">
-        <img class="avatar" src="ana1.jpg" alt="Profielfoto van 'Ana Núñez'">
+        <img class="avatar" id="avatar" src="" alt="Profielfoto van 'Ana Núñez'">
         <div class="wie">
           <div class="naam">Ana Núñez via Vonkmatch</div>
           <!-- Red flag: dit domein is anders dan het domein in de link hieronder -->
@@ -82,5 +83,17 @@
     </div>
   </div>
 </main>
+
+<script>
+  /* Kies 1x willekeurig een foto en bewaar 'm voor deze sessie,
+     zodat profiel.html straks dezelfde foto van Ana toont. */
+  const fotos = ['ana1.jpg', 'ana2.jpg', 'ana3.jpg'];
+  let gekozenFoto = sessionStorage.getItem('ana_foto');
+  if (!gekozenFoto || !fotos.includes(gekozenFoto)) {
+    gekozenFoto = fotos[Math.floor(Math.random() * fotos.length)];
+    sessionStorage.setItem('ana_foto', gekozenFoto);
+  }
+  document.getElementById('avatar').src = gekozenFoto;
+</script>
 </body>
 </html>

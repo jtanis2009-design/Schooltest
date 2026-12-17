@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0810">
 <!-- Extra slot op de deur: eigen afbeeldingen mogen, maar niets kan worden verstuurd of geladen van buiten -->
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
@@ -46,10 +47,12 @@
             animation:pop .35s ease both; box-shadow:0 6px 16px -10px rgba(0,0,0,.5); }
   .bubbel.jij { align-self:flex-end; border-radius:17px 17px 5px 17px; background:#36203f; }
   .bubbel.let-op { background:#352713; border-color:#6b561f; font-size:.9rem; }
+  .typen-label { font-size:.78rem; color:var(--grijs); margin:2px 2px 0; animation:pop .3s ease both; }
   .typen { width:56px; padding:13px 16px; }
   .typen span { display:inline-block; width:7px; height:7px; margin:0 1px; border-radius:50%;
                 background:var(--grijs); animation:knipper 1s infinite; }
   .typen span:nth-child(2){ animation-delay:.2s } .typen span:nth-child(3){ animation-delay:.4s }
+  .tijdstip { font-size:.72rem; color:var(--grijs); margin:2px 4px 0; }
   @keyframes pop { from{ opacity:0; transform:translateY(10px) scale(.96) } }
   @keyframes knipper { 0%,60%,100%{ opacity:.3 } 30%{ opacity:1 } }
 
@@ -207,12 +210,16 @@
 <script>
   const el = id => document.getElementById(id);
 
-  /* ---- 0. Willekeurige profielfoto: elk bezoek een van de drie ---- */
+  /* ---- 0. Profielfoto: dezelfde als in de mail (bewaard voor deze sessie) ---- */
   const fotos = ['ana1.jpg', 'ana2.jpg', 'ana3.jpg'];
-  const gekozenFoto = fotos[Math.floor(Math.random() * fotos.length)];
+  let gekozenFoto = sessionStorage.getItem('ana_foto');
+  if (!gekozenFoto || !fotos.includes(gekozenFoto)) {
+    gekozenFoto = fotos[Math.floor(Math.random() * fotos.length)];
+    sessionStorage.setItem('ana_foto', gekozenFoto);
+  }
   el('pf').src = gekozenFoto;
 
-  /* ---- 1. Chat afspelen: typindicator, dan bericht ---- */
+  /* ---- 1. Chat afspelen: typindicator + label, dan bericht + tijdstip ---- */
   const berichten = [
     { tekst:"Hey! Je reageerde zo snel, dat vind ik echt leuk 😊" },
     { tekst:"Ik voel echt een klik met jou, gek hè? Terwijl we elkaar net kennen" },
@@ -225,16 +232,24 @@
   let i = 0;
   function volgende() {
     if (i >= berichten.length) { el('kaart').hidden = false; return; }
+    const label = document.createElement('div');
+    label.className = 'typen-label';
+    label.textContent = 'Ana is aan het typen…';
+    chat.appendChild(label);
     const typen = document.createElement('div');
     typen.className = 'bubbel typen';
     typen.innerHTML = '<span></span><span></span><span></span>';
     chat.appendChild(typen);
     setTimeout(() => {
-      typen.remove();
+      label.remove(); typen.remove();
       const b = document.createElement('div');
       b.className = 'bubbel' + (berichten[i].klasse ? ' ' + berichten[i].klasse : '');
       b.textContent = berichten[i++].tekst;
       chat.appendChild(b);
+      const tijd = document.createElement('div');
+      tijd.className = 'tijdstip';
+      tijd.textContent = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+      chat.appendChild(tijd);
       setTimeout(volgende, 650);
     }, 900);
   }
