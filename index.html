@@ -38,15 +38,61 @@
   .link { color:var(--accent); font-weight:600; overflow-wrap:anywhere; }
   .klein { color:var(--grijs); font-size:.82rem; }
   .scheiding { height:1px; background:var(--rand); margin:4px 0 18px; }
+
+  /* ---------- Telefoon: alleen de mail ---------- */
+  .zijbalk, .lijst, .nav-desk { display:none; }
+
+  /* ---------- Computer/laptop: echte mailclient met 3 kolommen ---------- */
+  @media (min-width: 960px) {
+    .balk { padding:14px 32px; }
+    .balk .terug { display:none; }
+    .nav-desk { display:flex; gap:22px; margin-left:auto; color:var(--grijs); font-size:.92rem; }
+    .layout { display:grid; grid-template-columns:210px 320px 1fr; max-width:1280px; margin:26px auto 60px;
+              background:var(--kaart); border:1px solid var(--rand); border-radius:18px; overflow:hidden; min-height:680px;
+              box-shadow:0 30px 70px -30px rgba(0,0,0,.7); }
+    .zijbalk { display:block; padding:20px 12px; background:#111720; border-right:1px solid var(--rand); }
+    .zijbalk .schrijf { display:block; text-align:center; padding:11px; margin-bottom:16px; border-radius:11px;
+                        background:var(--accent); color:#fff; font-weight:600; }
+    .zijbalk div.map { padding:9px 12px; border-radius:9px; color:var(--grijs); font-size:.94rem; display:flex; justify-content:space-between; }
+    .zijbalk div.map.actief { background:#1c2633; color:var(--tekst); font-weight:600; }
+    .lijst { display:block; border-right:1px solid var(--rand); background:#131a24; }
+    .lijst h3 { margin:0; padding:18px 18px 12px; font-size:1rem; }
+    .item { padding:14px 18px; border-top:1px solid var(--rand); font-size:.88rem; color:var(--grijs); }
+    .item b { display:block; color:var(--tekst); font-size:.93rem; margin-bottom:2px; }
+    .item.actief { background:#1b2535; border-left:3px solid var(--accent); padding-left:15px; }
+    .item.ongelezen b::before { content:"● "; color:var(--accent); }
+    .layout .mail { max-width:none; margin:0; padding:0; background:var(--bg); }
+    .layout .kaart { border:0; border-radius:0; box-shadow:none; background:transparent; }
+    .layout .kop { padding:34px 44px 24px; }
+    .layout .body { padding:34px 44px 44px; max-width:760px; }
+    .layout h1 { font-size:1.55rem; }
+  }
 </style>
 </head>
 <body>
 <div class="balk">
   <div class="terug">‹</div>
   <div><div class="titel">Vonkmatch</div><div class="sub">Postvak IN</div></div>
+  <div class="nav-desk"><span>Zoeken</span><span>Instellingen</span><span>Help</span></div>
 </div>
 
 <!-- DE NEPMAIL, al geopend. Alle namen zijn verzonnen; .example-adressen kunnen niet echt bestaan. -->
+<div class="layout">
+<aside class="zijbalk">
+  <span class="schrijf">+ Nieuw bericht</span>
+  <div class="map actief"><span>Postvak IN</span><span>3</span></div>
+  <div class="map"><span>Met ster</span></div>
+  <div class="map"><span>Verzonden</span></div>
+  <div class="map"><span>Concepten</span></div>
+  <div class="map"><span>Spam</span></div>
+  <div class="map"><span>Prullenbak</span></div>
+</aside>
+<section class="lijst" aria-hidden="true">
+  <h3>Postvak IN</h3>
+  <div class="item actief ongelezen"><b>Ana Núñez via Vonkmatch</b>Ana heeft je een privébericht gestuurd 💌 (verloopt vandaag)</div>
+  <div class="item"><b>Vonkmatch Team</b>Tip: maak je profiel af en krijg meer matches</div>
+  <div class="item"><b>Vonkmatch</b>Welkom! Zo haal je het meeste uit je account</div>
+</section>
 <main class="mail">
   <div class="kaart">
     <div class="kop">
@@ -56,7 +102,7 @@
         <div class="wie">
           <div class="naam">Ana Núñez via Vonkmatch</div>
           <!-- Red flag: dit domein is anders dan het domein in de link hieronder -->
-          <div class="adres">ana@vonkmatch-berichten24.example</div>
+          <div class="adres">ananuzezze21@clauda.example</div>
         </div>
         <div class="tijd">zojuist</div>
       </div>
@@ -67,12 +113,13 @@
       <p>Hoi jij,</p>
       <p>Ik kwam je profiel tegen en moest meteen glimlachen. Normaal stuur ik nooit als
          eerste een bericht, maar bij jou voelt het anders. Alsof we elkaar al jaren kennen.</p>
-      <p>Ik werk nu tijdelijk in het buitenland en mijn camera is kapot, dus bellen lukt
+      <p>Ik werk nu tijdelijk in Dubai en mijn camera is kapot, dus bellen lukt
          helaas niet. Ik heb wel een paar foto's en een berichtje voor je klaargezet:</p>
 
       <!-- Red flag: de knop/tekst wijst naar vonkmatch.example, maar de link gaat naar profiel.html -->
       <p><a class="knop" href="profiel.html">Open Ana's bericht →</a></p>
       <p class="klein">Link: <span class="link">https://vonkmatch.example/berichten/ana</span></p>
+      <p class="klein">📎 3 foto's · verloopt vandaag</p>
 
       <div class="scheiding"></div>
 
@@ -83,6 +130,7 @@
     </div>
   </div>
 </main>
+</div>
 
 <script>
   /* Kies 1x willekeurig een foto en bewaar 'm voor deze sessie,

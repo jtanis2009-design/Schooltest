@@ -115,13 +115,68 @@
             font-family:ui-monospace,monospace; text-align:left; overflow-wrap:anywhere; }
 
   .opnieuw { margin-top:32px; padding:15px 26px; background:#161616; color:#fff; font-size:1rem; }
+
+  /* Topbalk (alleen computer) */
+  .top { display:flex; align-items:center; justify-content:space-between; }
+  .nav-links { display:none; gap:26px; color:var(--grijs); font-size:.95rem; }
+  .nav-links b { color:var(--tekst); } .nav-links .punt { background:var(--accent); color:#fff; border-radius:99px; padding:0 7px; font-size:.75rem; margin-left:4px; }
+
+  /* Gevarenkaarten + tijdlijn */
+  .gevaren { display:grid; gap:12px; grid-template-columns:1fr; margin-top:14px; }
+  .gevaar { background:#fff; border:2px solid #161616; border-radius:13px; padding:16px 18px; box-shadow:5px 5px 0 #161616; }
+  .gevaar .ico { font-size:1.6rem; line-height:1; }
+  .gevaar h3 { margin:8px 0 6px; font-size:1.05rem; }
+  .gevaar p { margin:0; font-size:.92rem; color:#2a2a2a; }
+  .gevaar .actie { margin-top:9px; padding-top:9px; border-top:1px dashed #bbb; font-size:.86rem; color:#1a6b34; }
+  .tijdlijn { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; grid-template-columns:1fr; }
+  .tijdlijn li { margin:0; background:#161616; color:#fff; border-radius:13px; padding:15px 17px; }
+  .tijdlijn li b { display:block; color:#ffd400; margin-bottom:3px; }
+  .tijdlijn li span { font-size:.9rem; color:#e6e6e6; }
+  .hulp { margin-top:22px; padding:16px 18px; border-radius:13px; background:#fff; border:2px solid #161616; }
+
+  @media (min-width:600px) { .gevaren { grid-template-columns:1fr 1fr; } }
+
+  /* ---------- Computer/laptop: ander ontwerp dan op telefoon ---------- */
+  @media (min-width:900px) {
+    #nepsite { max-width:1120px; padding:30px 32px 60px; display:grid; grid-template-columns:360px 1fr;
+               grid-template-areas:"top top" "profiel chat" "profiel kaart"; column-gap:36px; align-items:start; }
+    .top { grid-area:top; padding-bottom:18px; border-bottom:1px solid var(--rand); }
+    .nav-links { display:flex; }
+    .profielkaart { grid-area:profiel; position:sticky; top:24px; margin-top:26px; }
+    .chat { grid-area:chat; margin-top:26px; }
+    .bubbel { max-width:68%; font-size:1rem; }
+    .kaart { grid-area:kaart; }
+    .alarm { padding:76px 32px; }
+    .alarm > *, .inhoud { max-width:1120px; }
+    .inhoud { padding:10px 32px 70px; }
+    .vlaggen { grid-template-columns:1fr 1fr; }
+    .gevaren { grid-template-columns:repeat(3,1fr); }
+    .tijdlijn { grid-template-columns:repeat(4,1fr); }
+    .quiz { display:grid; grid-template-columns:repeat(3,1fr); align-items:start; }
+  }
+
+  /* v2: rijker profiel */
+  .tags { display:flex; flex-wrap:wrap; gap:7px; padding:4px 20px 12px; }
+  .tags span { font-size:.8rem; padding:4px 11px; border-radius:99px; background:#2a1b30; border:1px solid var(--rand); color:var(--tekst); }
+  .feiten { padding:0 20px 8px; display:grid; gap:6px; font-size:.86rem; }
+  .feiten div { display:flex; gap:10px; } .feiten span { color:var(--grijs); min-width:56px; }
+  .galerij { position:relative; margin:6px 20px 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; border-radius:12px; overflow:hidden; }
+  .galerij img { width:100%; aspect-ratio:1; object-fit:cover; filter:blur(10px) brightness(.7); transform:scale(1.15); }
+  .galerij .slot { position:absolute; inset:0; display:grid; place-items:center; text-align:center; font-size:.82rem; font-weight:600; padding:8px; text-shadow:0 1px 6px #000; }
+  .antwoorden { display:flex; flex-direction:column; align-items:flex-end; gap:8px; margin-top:4px; animation:pop .35s ease both; }
+  .chip { background:#36203f; color:var(--tekst); border:1px solid #6b3a73; padding:10px 16px; border-radius:99px; font-size:.92rem; text-align:right; }
+  .chip:hover { background:#4a2a55; }
+  .tijdstip.jij { align-self:flex-end; }
 </style>
 </head>
 <body>
 
 <!-- ======== DEEL 1: NEPSITE ======== -->
 <main id="nepsite">
-  <div class="merk"><span class="stip"></span> Vonkmatch</div>
+  <header class="top">
+    <div class="merk"><span class="stip"></span> Vonkmatch</div>
+    <nav class="nav-links" aria-hidden="true"><span>Ontdek</span><span>Matches</span><b>Berichten <span class="punt">1</span></b><span>Instellingen</span></nav>
+  </header>
 
   <div class="profielkaart">
     <div class="cover"></div>
@@ -133,8 +188,18 @@
         <div class="status">● nu online</div>
       </div>
     </div>
-    <div class="bio">"Houd van reizen, kleine hondjes en eerlijke gesprekken 🌍🐾 Nieuw hier, een beetje verlegen maar heel oprecht."</div>
-    <div class="bio-stats"><span><b>12 km</b> bij jou vandaan</span><span><b>3 dagen</b> geleden lid</span></div>
+    <div class="bio">"Interieurontwerper uit Nederland, nu even in Dubai voor een groot project ✈️ Houd van reizen, kleine hondjes en eerlijke gesprekken 🌍🐾 Nieuw hier, een beetje verlegen maar heel oprecht."</div>
+    <div class="tags"><span>✈️ Reizen</span><span>🐶 Hondjes</span><span>🎨 Design</span><span>🍳 Koken</span><span>📷 Fotografie</span></div>
+    <div class="feiten">
+      <div><span>Werk</span>Interieurontwerper</div>
+      <div><span>Talen</span>NL · EN · ES</div>
+      <div><span>Zoekt</span>Iets echts, geen spelletjes</div>
+    </div>
+    <div class="galerij" aria-label="Vergrendelde foto's">
+      <img id="g1" src="" alt=""><img id="g2" src="" alt=""><img id="g3" src="" alt="">
+      <div class="slot">🔒 3 privéfoto's<br>alleen te zien voor leden</div>
+    </div>
+    <div class="bio-stats"><span><b>Dubai</b> tijdelijk voor werk</span><span><b>3 dagen</b> geleden lid</span></div>
   </div>
 
   <!-- De chat verschijnt vanzelf, bericht voor bericht -->
@@ -166,18 +231,48 @@
 
   <div class="inhoud">
     <h2>Stap 1 — Vind de red flags</h2>
-    <p>Klik elke truc aan die je herkent uit de mail, het profiel en de chat. <span class="teller" id="teller">0 / 8 gevonden</span></p>
+    <p>Klik elke truc aan die je herkent uit de mail, het profiel en de chat. <span class="teller" id="teller">0 / 10 gevonden</span></p>
     <div class="vlaggen" id="vlaggen"></div>
 
-    <h2>Stap 2 — Wat zijn de risico's?</h2>
-    <p><strong>Catfishing</strong> is je voordoen als iemand anders om vertrouwen te winnen — een vorm
-       van <strong>social engineering</strong>: mensen misleiden in plaats van computers hacken.</p>
-    <ul>
-      <li><strong>Geld kwijtraken:</strong> na een tijd komt er een zielig verhaal en een vraag om geld.</li>
-      <li><strong>Chantage:</strong> privéfoto's of geheimen worden tegen je gebruikt.</li>
-      <li><strong>Accounts kwijt:</strong> een wachtwoord dat je vaker gebruikt, past ook op je andere accounts.</li>
-      <li><strong>Identiteitsfraude:</strong> iemand doet zich met jouw gegevens voor als jou.</li>
-    </ul>
+    <h2>Stap 2 — Wat kan er allemaal misgaan?</h2>
+    <p><strong>Catfishing</strong> is je voordoen als iemand anders om vertrouwen te winnen. Het is een vorm
+       van <strong>social engineering</strong>: mensen misleiden in plaats van computers hacken.
+       Eén gesprek lijkt onschuldig, maar dit zijn de gevolgen die echte slachtoffers meemaken:</p>
+    <div class="gevaren">
+      <div class="gevaar"><div class="ico">💸</div><h3>Geld kwijtraken</h3>
+        <p>Eerst een klein bedrag (beltegoed, een ticket), dan steeds groter: ziekenhuis, visum, douane. Het stopt pas als er niets meer te halen valt.</p></div>
+      <div class="gevaar"><div class="ico">📸</div><h3>Sextortion (chantage)</h3>
+        <p>Een intieme foto of videochat wordt opgenomen en daarna gebruikt: "betaal, of ik stuur het naar je vrienden en familie".</p>
+        <p class="actie">Betaal niet, blokkeer, bewaar bewijs en meld het. Onder de 18? Ga naar Helpwanted.nl.</p></div>
+      <div class="gevaar"><div class="ico">🔑</div><h3>Accounts overgenomen</h3>
+        <p>Een gelekt wachtwoord wordt op je mail, social media en bank geprobeerd. Daarna schrijven ze jouw vrienden aan, in jouw naam.</p></div>
+      <div class="gevaar"><div class="ico">🪪</div><h3>Identiteitsfraude</h3>
+        <p>Met naam, geboortedatum en een ID-kopie sluiten ze abonnementen en leningen af of vragen ze telefoonnummers aan. Jij krijgt later de rekening.</p></div>
+      <div class="gevaar"><div class="ico">🦠</div><h3>Malware op je toestel</h3>
+        <p>De "foto's" blijken een bestand of link met spyware. Die kan je toetsaanslagen, berichten, camera en bankapp meelezen.</p></div>
+      <div class="gevaar"><div class="ico">🏦</div><h3>Geldezel worden</h3>
+        <p>"Kun je dit geld even doorsturen voor mij?" Jouw rekening wordt gebruikt voor witgewassen geld. Jij bent dan zelf strafbaar en je rekening wordt geblokkeerd.</p></div>
+      <div class="gevaar"><div class="ico">📈</div><h3>Nep-beleggen</h3>
+        <p>"Ik verdien zoveel met deze crypto-app." De site is nep: je ziet winst op je scherm, maar je geld is meteen weg.</p></div>
+      <div class="gevaar"><div class="ico">🤖</div><h3>Deepfakes en AI</h3>
+        <p>Foto's, stem en zelfs video kunnen nep zijn. Jouw foto's en stem kunnen ook worden gekopieerd om anderen op te lichten.</p></div>
+      <div class="gevaar"><div class="ico">🗂️</div><h3>Je gegevens worden verkocht</h3>
+        <p>Je mailadres, naam en gesprekken komen in lijsten voor andere criminelen. Je krijgt jarenlang gerichte phishing en nepbellers.</p></div>
+      <div class="gevaar"><div class="ico">💔</div><h3>Emotionele schade</h3>
+        <p>Schaamte, stress en het gevoel dat je nooit meer iemand kunt vertrouwen. Daarom zegt Ana "vertel het aan niemand": wie zwijgt, is makkelijker te manipuleren.</p></div>
+      <div class="gevaar"><div class="ico">🏫</div><h3>Gevolgen voor school of werk</h3>
+        <p>Een gehackt school- of werkaccount kan bestanden van anderen lekken, of een vervelend gesprek met je mentor of werkgever opleveren.</p></div>
+      <div class="gevaar"><div class="ico">🔁</div><h3>Opnieuw doelwit</h3>
+        <p>Slachtoffers komen op "sucker lists". Daarna belt iemand die belooft je geld terug te halen tegen betaling: ook oplichting.</p></div>
+    </div>
+
+    <h2>Zo verloopt het vaak</h2>
+    <ol class="tijdlijn">
+      <li><b>Dag 1</b><span>Een bericht dat bijzonder voelt. Veel complimenten, meteen "klik".</span></li>
+      <li><b>Dag 2–5</b><span>Vertrouwen opbouwen, geheimen delen, verhuizen naar mail of WhatsApp.</span></li>
+      <li><b>Week 2</b><span>Een probleem: camera stuk, ziek, vast in het buitenland, een hulpvraag.</span></li>
+      <li><b>Week 3+</b><span>Vragen om geld, foto's of codes. Daarna chantage of totale stilte.</span></li>
+    </ol>
 
     <h2>Stap 3 — Hoe bescherm je jezelf?</h2>
     <ul>
@@ -192,6 +287,7 @@
     <p><strong>Toch iets ingevuld op een echte nepsite?</strong> Verander meteen je wachtwoord, bel je bank
        bij geldzaken, bewaar de berichten als bewijs en meld het bij de Fraudehelpdesk of de politie.
        Je hoeft je niet te schamen — dit overkomt iedereen.</p>
+    <div class="hulp"><strong>Hulp nodig?</strong> Praat met iemand die je vertrouwt, een docent of mentor. Je kunt terecht bij de Fraudehelpdesk en de politie (aangifte kan ook online), en bij Helpwanted.nl voor chantage met beelden.</div>
 
     <h2>Stap 4 — Kennis-check</h2>
     <p>Beantwoord de vragen. Je ziet meteen of je antwoord klopt.</p>
@@ -218,42 +314,69 @@
     sessionStorage.setItem('ana_foto', gekozenFoto);
   }
   el('pf').src = gekozenFoto;
+  fotos.forEach((f, n) => el('g' + (n + 1)).src = f);
 
-  /* ---- 1. Chat afspelen: typindicator + label, dan bericht + tijdstip ---- */
-  const berichten = [
+  /* ---- 1. Chat: Ana praat, jij kiest een antwoord, daarna komt het formulier ---- */
+  const deel1 = [
     { tekst:"Hey! Je reageerde zo snel, dat vind ik echt leuk 😊" },
     { tekst:"Ik voel echt een klik met jou, gek hè? Terwijl we elkaar net kennen" },
-    { tekst:"Ik zit nu in het buitenland en mn camera is stuk, dus videobellen lukt niet 😕" },
-    { tekst:"Laten we trouwens hier verder praten, dat is wat persoonlijker: Ananuzezze21@gmail.com 💌", klasse:"let-op" },
+    { tekst:"Ik zit nu in Dubai voor een project en mn camera is stuk, dus videobellen lukt niet 😕" },
+    { tekst:"Laten we trouwens buiten de app verder praten, dat is wat persoonlijker: ananuzezze21@clauda.example 💌", klasse:"let-op" }
+  ];
+  const keuzes = [
+    { jij:"Hoi Ana! Leuk om te horen 😊", ana:"Aww dankjewel 🥰 ik wist het, jij bent anders dan de rest." },
+    { jij:"Waarom kunnen we niet videobellen?", ana:"Mn camera ging stuk op het project en hier in Dubai duurt repareren weken 😕 maar ik heb wel foto's voor je!" },
+    { jij:"Ken ik jou eigenlijk?", ana:"Ik zag je in de lijst met nieuwe leden en voelde meteen iets. Soms weet je het gewoon, toch? 💭" }
+  ];
+  const afsluiting = [
     { tekst:"Ik heb speciaal voor jou wat foto's klaargezet 💕 maar niet verder vertellen aan iemand ok?" },
     { tekst:"Kijk je snel? Het linkje verloopt vandaag! 👇" }
   ];
   const chat = el('chat');
-  let i = 0;
-  function volgende() {
-    if (i >= berichten.length) { el('kaart').hidden = false; return; }
-    const label = document.createElement('div');
-    label.className = 'typen-label';
-    label.textContent = 'Ana is aan het typen…';
-    chat.appendChild(label);
-    const typen = document.createElement('div');
-    typen.className = 'bubbel typen';
-    typen.innerHTML = '<span></span><span></span><span></span>';
-    chat.appendChild(typen);
-    setTimeout(() => {
-      label.remove(); typen.remove();
-      const b = document.createElement('div');
-      b.className = 'bubbel' + (berichten[i].klasse ? ' ' + berichten[i].klasse : '');
-      b.textContent = berichten[i++].tekst;
-      chat.appendChild(b);
-      const tijd = document.createElement('div');
-      tijd.className = 'tijdstip';
-      tijd.textContent = new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
-      chat.appendChild(tijd);
-      setTimeout(volgende, 650);
-    }, 900);
+  const tijdNu = () => new Date().toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+
+  function bubbel(tekst, klasse) {
+    const bb = document.createElement('div');
+    bb.className = 'bubbel' + (klasse ? ' ' + klasse : '');
+    bb.textContent = tekst;
+    chat.appendChild(bb);
+    const t = document.createElement('div');
+    t.className = 'tijdstip' + (klasse && klasse.includes('jij') ? ' jij' : '');
+    t.textContent = tijdNu();
+    chat.appendChild(t);
   }
-  setTimeout(volgende, 500);
+  function anaTypt(tekst, klasse, klaar) {
+    const label = document.createElement('div');
+    label.className = 'typen-label'; label.textContent = 'Ana is aan het typen…';
+    const typen = document.createElement('div');
+    typen.className = 'bubbel typen'; typen.innerHTML = '<span></span><span></span><span></span>';
+    chat.appendChild(label); chat.appendChild(typen);
+    setTimeout(() => { label.remove(); typen.remove(); bubbel(tekst, klasse); setTimeout(klaar, 650); }, 900);
+  }
+  function speel(lijst, klaar) {
+    let n = 0;
+    (function volgende() {
+      if (n >= lijst.length) { klaar(); return; }
+      const m = lijst[n++];
+      anaTypt(m.tekst, m.klasse, volgende);
+    })();
+  }
+  function toonKeuzes() {
+    const box = document.createElement('div');
+    box.className = 'antwoorden';
+    keuzes.forEach(k => {
+      const knop = document.createElement('button');
+      knop.type = 'button'; knop.className = 'chip'; knop.textContent = k.jij;
+      knop.addEventListener('click', () => {
+        box.remove();
+        bubbel(k.jij, 'jij');
+        speel([{ tekst:k.ana }].concat(afsluiting), () => { el('kaart').hidden = false; });
+      });
+      box.appendChild(knop);
+    });
+    chat.appendChild(box);
+  }
+  setTimeout(() => speel(deel1, toonKeuzes), 500);
 
   /* ---- 2. Nepklok (alleen druk, doet verder niets) ---- */
   let s = 599;
@@ -265,14 +388,16 @@
 
   /* ---- 3. Verzenden: niets lezen, niets opslaan, niets versturen ---- */
   const vlaggenData = [
-    ["Afzender klopt niet", "De mail kwam van vonkmatch-berichten24.example, maar de link noemde vonkmatch.example."],
+    ["Afzender klopt niet", "De mail kwam van clauda.example, maar de link noemde vonkmatch.example. Een ander domein dan het platform."],
     ["Misleidende link", "De knop/tekst wees naar een ander adres dan de pagina waar je echt uitkwam."],
     ["Geen echte naam in de aanhef", "\"Hoi jij\" — zo'n bericht kan naar duizenden mensen tegelijk."],
     ["Te snel te close", "Iemand die je niet kent doet meteen alsof jullie een bijzondere band hebben."],
     ["Smoes + geheimhouding", "\"In het buitenland\", \"camera kapot\" en \"vertel het aan niemand\" voorkomen controle."],
-    ["Vraagt om naar e-mail/WhatsApp te gaan", "Van het platform af praten laat moderatie en beveiliging buiten beeld."],
+    ["Wil buiten het platform praten", "Ana vraagt je om via een privé-adres verder te gaan. Zo kijkt geen moderator meer mee en kan de site haar account niet blokkeren."],
     ["Nep-verificatiebadge", "Het blauwe vinkje naast haar naam ziet er officieel uit, maar zegt niets over wie iemand echt is."],
-    ["Tijdsdruk", "De aftelklok en \"verloopt vandaag\" jagen je op zodat je niet nadenkt."]
+    ["Tijdsdruk", "De aftelklok en \"verloopt vandaag\" jagen je op zodat je niet nadenkt."],
+    ["Altijd 'tijdelijk' ver weg", "Dubai, kapotte camera, geen videobellen: de standaard smoes om je nooit te hoeven ontmoeten of te laten zien wie ze is."],
+    ["Lokfoto's achter een slot", "Vergrendelde privéfoto's en 'alleen voor leden' zijn een lokmiddel om je gegevens los te krijgen."]
   ];
   let gevonden = 0;
 
@@ -329,7 +454,21 @@
         "Wachtwoord van dat account (en elders waar je hetzelfde wachtwoord gebruikt) meteen veranderen",
         "Een dag afwachten of er iets geks gebeurt"
       ], goed:1,
-      uitleg:"Snel je wachtwoord wijzigen (overal waar je het hergebruikt hebt) beperkt de schade het meest." }
+      uitleg:"Snel je wachtwoord wijzigen (overal waar je het hergebruikt hebt) beperkt de schade het meest." },
+    { vraag:"Ana vraagt 'even' 50 euro beltegoed, zodat ze eindelijk kan videobellen. Wat doe je?",
+      opties:[
+        "Sturen, het is maar een klein bedrag",
+        "Niets sturen, het contact stoppen en het melden op het platform",
+        "Eerst 10 euro sturen om te testen of ze echt is"
+      ], goed:1,
+      uitleg:"Het eerste kleine bedrag is bijna altijd het begin. Wie betaalt, wordt als betrouwbare bron gemarkeerd en krijgt steeds grotere vragen." },
+    { vraag:"Iemand dreigt je privéfoto's te delen als je niet betaalt. Wat is het slimst?",
+      opties:[
+        "Eenmalig betalen zodat het stopt",
+        "Niet betalen, blokkeren, bewijs bewaren (screenshots) en melden bij de politie of Helpwanted.nl",
+        "Zelf met de dader onderhandelen"
+      ], goed:1,
+      uitleg:"Betalen stopt de chantage bijna nooit: er komt meestal een nieuwe eis. Je bent het slachtoffer, niet de schuldige." }
   ];
   let quizScore = 0, quizBeantwoord = 0;
 
