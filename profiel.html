@@ -9,77 +9,86 @@
       content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
 <title>Vonkmatch | Nieuw bericht</title>
 <style>
-  :root { --bg:#120a10; --kaart:#1f1420; --kaart2:#271729; --rand:#3a2733; --tekst:#f3e9ee; --grijs:#b49aa6; --accent:#e85a7a; --groen:#3ddc84; }
+  :root { --bg:#0e0810; --kaart:#1c1420; --rand:#352530; --tekst:#f6eef3; --grijs:#b2a0ac; --accent:#ec5f82; --accent2:#f78aa8; --groen:#3ddc84; --blauw:#4aa8e0; }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
+  html { scroll-behavior:smooth; }
   body { margin:0; background:
-      radial-gradient(900px 500px at 50% -10%, #3a1830 0%, transparent 70%), var(--bg);
-      color:var(--tekst); font:16px/1.6 system-ui,sans-serif; min-height:100vh; }
-  :focus-visible { outline:3px solid #46a0c8; outline-offset:2px; }
+      radial-gradient(1100px 600px at 50% -15%, #44183a 0%, transparent 65%), var(--bg);
+      color:var(--tekst); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif; min-height:100vh; }
+  :focus-visible { outline:3px solid var(--blauw); outline-offset:2px; }
 
   /* ---------- DEEL 1: de nepsite (profiel + chat + formulier) ---------- */
-  #nepsite { max-width:460px; margin:0 auto; padding:26px 16px 40px; }
-  .merk { display:flex; align-items:center; gap:10px; font-size:1.4rem; font-weight:800; color:var(--accent); }
-  .merk .stip { width:12px; height:12px; border-radius:50%; background:var(--groen); box-shadow:0 0 8px var(--groen); }
+  #nepsite { max-width:460px; margin:0 auto; padding:30px 16px 40px; }
+  .merk { display:flex; align-items:center; gap:10px; font-size:1.5rem; font-weight:800; letter-spacing:-.01em;
+          background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .merk .stip { width:11px; height:11px; border-radius:50%; background:var(--groen); box-shadow:0 0 10px var(--groen); flex:none; -webkit-text-fill-color:initial; }
 
   /* Uitgebreide profielkaart */
-  .profielkaart { margin-top:20px; background:var(--kaart); border:1px solid var(--rand); border-radius:16px; overflow:hidden; }
-  .cover { height:70px; background:linear-gradient(135deg,#5a2142,#2a1535); }
-  .profiel { display:flex; align-items:flex-end; gap:12px; padding:0 18px; margin-top:-34px; }
-  .pf { width:68px; height:68px; border-radius:50%; object-fit:cover; border:3px solid var(--kaart); }
-  .profiel-info { padding-bottom:4px; }
-  .profiel-info b { font-size:1.15rem; }
-  .status { color:var(--groen); font-size:.85rem; }
-  .bio { padding:14px 18px 18px; font-size:.92rem; color:var(--grijs); }
-  .bio-stats { display:flex; gap:16px; padding:0 18px 16px; font-size:.82rem; color:var(--grijs); }
+  .profielkaart { margin-top:22px; background:var(--kaart); border:1px solid var(--rand); border-radius:20px;
+                  overflow:hidden; box-shadow:0 24px 60px -24px rgba(0,0,0,.7); animation:pop .45s ease both; }
+  .cover { height:84px; background:linear-gradient(135deg,#6b2250,#2a1535 60%); }
+  .profiel { display:flex; align-items:flex-end; gap:13px; padding:0 20px; margin-top:-38px; }
+  .pf { width:74px; height:74px; border-radius:50%; object-fit:cover; border:3px solid var(--kaart); }
+  .profiel-info { padding-bottom:6px; min-width:0; }
+  .profiel-info b { font-size:1.18rem; display:inline-flex; align-items:center; gap:5px; }
+  .verif { display:inline-flex; width:16px; height:16px; border-radius:50%; background:var(--blauw); color:#fff;
+           font-size:.65rem; align-items:center; justify-content:center; flex:none; }
+  .status { color:var(--groen); font-size:.85rem; margin-top:2px; }
+  .bio { padding:16px 20px 6px; font-size:.93rem; color:var(--grijs); line-height:1.55; }
+  .bio-stats { display:flex; gap:18px; padding:10px 20px 18px; font-size:.82rem; color:var(--grijs); }
   .bio-stats b { color:var(--tekst); }
 
   /* Chatbubbels */
-  .chat { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
-  .bubbel { max-width:80%; padding:11px 15px; border-radius:16px 16px 16px 4px;
-            background:var(--kaart); border:1px solid var(--rand);
-            animation:pop .35s ease both; }
-  .bubbel.jij { align-self:flex-end; border-radius:16px 16px 4px 16px; background:#2a1b3a; }
-  .bubbel.let-op { background:#2a2010; border-color:#5a4a1a; font-size:.88rem; }
-  .typen { width:54px; }
+  .chat { margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+  .bubbel { max-width:80%; padding:11px 16px; border-radius:17px 17px 17px 5px;
+            background:var(--kaart); border:1px solid var(--rand); font-size:.96rem;
+            animation:pop .35s ease both; box-shadow:0 6px 16px -10px rgba(0,0,0,.5); }
+  .bubbel.jij { align-self:flex-end; border-radius:17px 17px 5px 17px; background:#36203f; }
+  .bubbel.let-op { background:#352713; border-color:#6b561f; font-size:.9rem; }
+  .typen { width:56px; padding:13px 16px; }
   .typen span { display:inline-block; width:7px; height:7px; margin:0 1px; border-radius:50%;
                 background:var(--grijs); animation:knipper 1s infinite; }
   .typen span:nth-child(2){ animation-delay:.2s } .typen span:nth-child(3){ animation-delay:.4s }
-  @keyframes pop { from{ opacity:0; transform:translateY(8px) scale(.96) } }
+  @keyframes pop { from{ opacity:0; transform:translateY(10px) scale(.96) } }
   @keyframes knipper { 0%,60%,100%{ opacity:.3 } 30%{ opacity:1 } }
 
   /* Formulierkaart */
-  .kaart { margin-top:20px; padding:24px; background:var(--kaart); border:1px solid var(--rand);
-           border-radius:16px; animation:pop .4s ease both; }
-  .kaart h2 { margin:0 0 6px; font-size:1.25rem; }
-  .timer { color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
-  label { display:block; margin-top:16px; font-weight:600; font-size:.95rem; }
-  input { width:100%; margin-top:5px; padding:12px; border:1px solid var(--rand); border-radius:10px;
-          background:#140d13; color:var(--tekst); font:inherit; }
-  button { font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:10px; }
-  .verzend { width:100%; margin-top:22px; padding:14px; background:var(--accent); color:#fff; font-size:1rem; }
-  .verzend:hover { background:#f06d8b; }
-  .mini { margin:14px 0 0; text-align:center; color:var(--grijs); font-size:.78rem; }
+  .kaart { margin-top:22px; padding:26px; background:var(--kaart); border:1px solid var(--rand);
+           border-radius:18px; animation:pop .4s ease both; box-shadow:0 20px 50px -24px rgba(0,0,0,.7); }
+  .kaart h2 { margin:0 0 6px; font-size:1.28rem; letter-spacing:-.01em; }
+  .kaart > p { color:var(--grijs); font-size:.92rem; }
+  .timer { color:var(--accent2); font-weight:700; font-variant-numeric:tabular-nums; }
+  label { display:block; margin-top:17px; font-weight:600; font-size:.94rem; }
+  input { width:100%; margin-top:6px; padding:13px; border:1px solid var(--rand); border-radius:11px;
+          background:#140d13; color:var(--tekst); font:inherit; transition:border-color .15s; }
+  input:focus { border-color:var(--accent); }
+  button { font:inherit; font-weight:700; cursor:pointer; border:0; border-radius:11px; }
+  .verzend { width:100%; margin-top:24px; padding:15px; font-size:1rem; color:#fff;
+             background:linear-gradient(90deg,var(--accent),var(--accent2));
+             box-shadow:0 12px 28px -10px rgba(236,95,130,.55); transition:transform .1s; }
+  .verzend:hover { transform:translateY(-1px); }
+  .mini { margin:15px 0 0; text-align:center; color:var(--grijs); font-size:.78rem; }
 
   /* ---------- DEEL 2: de onthulling ---------- */
   #uitleg { color:#161616; }
-  .alarm { padding:44px 20px; background:#ffd400; border-bottom:10px solid #161616; animation:flits .6s ease both; }
+  .alarm { padding:48px 20px; background:#ffd400; border-bottom:10px solid #161616; animation:flits .6s ease both; }
   .alarm > * { max-width:780px; margin-inline:auto; }
-  .alarm h1 { margin:0 0 12px; font-size:clamp(1.7rem,6vw,3rem); line-height:1.05; outline:none; }
+  .alarm h1 { margin:0 0 12px; font-size:clamp(1.7rem,6vw,3rem); line-height:1.08; outline:none; letter-spacing:-.01em; }
   .alarm p { margin:0; font-size:1.12rem; }
   @keyframes flits { 0%{ background:#fff } 100%{ background:#ffd400 } }
 
-  .inhoud { max-width:780px; margin-inline:auto; padding:8px 20px 56px; }
-  .inhoud h2 { margin:34px 0 6px; font-size:1.45rem; }
+  .inhoud { max-width:780px; margin-inline:auto; padding:10px 20px 56px; }
+  .inhoud h2 { margin:38px 0 6px; font-size:1.48rem; letter-spacing:-.01em; }
   .inhoud p { color:#2a2a2a; }
-  .inhoud ul { margin:0; padding-left:20px; } .inhoud li { margin-bottom:8px; color:#2a2a2a; }
+  .inhoud ul { margin:0; padding-left:20px; } .inhoud li { margin-bottom:9px; color:#2a2a2a; }
 
   /* Interactief: red flags aanklikken */
   .teller { margin-top:10px; font-weight:700; }
   .vlaggen { display:grid; gap:10px; margin-top:12px; }
-  .vlag { text-align:left; width:100%; padding:14px 16px; background:#fff; border:2px solid #d8d8d8;
-          border-radius:12px; font-size:1rem; transition:border-color .15s; }
-  .vlag:hover { border-color:#161616; }
+  .vlag { text-align:left; width:100%; padding:15px 17px; background:#fff; border:2px solid #dcdcdc;
+          border-radius:13px; font-size:1rem; transition:all .15s; cursor:pointer; }
+  .vlag:hover { border-color:#161616; transform:translateX(2px); }
   .vlag b { display:block; }
   .vlag .waarom { margin-top:6px; color:#444; font-size:.92rem; }
   .vlag[aria-pressed="true"] { border-color:#1a8f3c; background:#eefbf1; }
@@ -87,22 +96,22 @@
 
   /* Kennis-check (afsluitende quiz) */
   .quiz { margin-top:14px; display:flex; flex-direction:column; gap:18px; }
-  .vraag { background:#fff; border:2px solid #d8d8d8; border-radius:12px; padding:16px 18px; }
+  .vraag { background:#fff; border:2px solid #dcdcdc; border-radius:13px; padding:17px 19px; }
   .vraag p.q { margin:0 0 12px; font-weight:700; }
   .opties { display:grid; gap:8px; }
-  .optie { text-align:left; padding:11px 14px; background:#f4f4f4; border:2px solid #d8d8d8; border-radius:10px; font-size:.95rem; }
+  .optie { text-align:left; padding:11px 14px; background:#f4f4f4; border:2px solid #dcdcdc; border-radius:10px; font-size:.95rem; cursor:pointer; }
   .optie:hover { border-color:#8a8a8a; }
   .optie.goed { border-color:#1a8f3c; background:#eefbf1; font-weight:700; }
   .optie.fout { border-color:#c23b3b; background:#fdecec; }
   .vraag .feedback { margin-top:10px; font-size:.88rem; color:#333; }
 
-  .score-kaart { margin-top:24px; padding:22px; background:#161616; color:#fff; border-radius:14px; text-align:center; }
-  .score-kaart .cijfer { font-size:2.4rem; font-weight:800; }
+  .score-kaart { margin-top:26px; padding:24px; background:#161616; color:#fff; border-radius:16px; text-align:center; }
+  .score-kaart .cijfer { font-size:2.5rem; font-weight:800; }
   .score-kaart p { color:#cfcfcf; margin:6px 0 0; }
-  .bewijs { margin-top:14px; padding:12px; background:#0d0d0d; border-radius:8px; font-size:.82rem; color:#9adf9a;
+  .bewijs { margin-top:14px; padding:13px; background:#0d0d0d; border-radius:9px; font-size:.82rem; color:#9adf9a;
             font-family:ui-monospace,monospace; text-align:left; overflow-wrap:anywhere; }
 
-  .opnieuw { margin-top:30px; padding:14px 24px; background:#161616; color:#fff; font-size:1rem; }
+  .opnieuw { margin-top:32px; padding:15px 26px; background:#161616; color:#fff; font-size:1rem; }
 </style>
 </head>
 <body>
@@ -114,9 +123,10 @@
   <div class="profielkaart">
     <div class="cover"></div>
     <div class="profiel">
-      <img class="pf" src="sanne.jpg" alt="Profielfoto van 'Ana Núñez'">
+      <img class="pf" id="pf" src="" alt="Profielfoto van 'Ana Núñez'">
       <div class="profiel-info">
-        <b>Ana Núñez, 19</b>
+        <!-- Red flag: een blauw vinkje wekt vals vertrouwen -->
+        <b>Ana Núñez, 19 <span class="verif" title="Geverifieerd">✓</span></b>
         <div class="status">● nu online</div>
       </div>
     </div>
@@ -153,7 +163,7 @@
 
   <div class="inhoud">
     <h2>Stap 1 — Vind de red flags</h2>
-    <p>Klik elke truc aan die je herkent uit de mail, het profiel en de chat. <span class="teller" id="teller">0 / 7 gevonden</span></p>
+    <p>Klik elke truc aan die je herkent uit de mail, het profiel en de chat. <span class="teller" id="teller">0 / 8 gevonden</span></p>
     <div class="vlaggen" id="vlaggen"></div>
 
     <h2>Stap 2 — Wat zijn de risico's?</h2>
@@ -172,6 +182,7 @@
       <li><strong>Controleer de link</strong> (muis of vinger erop) en ga liever zélf naar de site of app.</li>
       <li><strong>Blijf op het platform.</strong> Een onbekende die meteen naar een ander kanaal wil, wil vaak buiten het zicht van moderatie raken.</li>
       <li><strong>Controleer de persoon:</strong> vraag te videobellen en zoek de profielfoto op. Ook beeld kan nep zijn.</li>
+      <li><strong>Vertrouw geen badges blindelings:</strong> een "geverifieerd"-vinkje zegt vaak alleen dat iemand een telefoonnummer heeft ingevoerd, niet dat de persoon echt is.</li>
       <li><strong>Stuur nooit</strong> geld, codes, je ID of privéfoto's naar iemand die je alleen online kent.</li>
       <li><strong>Beveilig je accounts:</strong> overal een ander wachtwoord + tweestapsverificatie.</li>
     </ul>
@@ -195,6 +206,11 @@
 
 <script>
   const el = id => document.getElementById(id);
+
+  /* ---- 0. Willekeurige profielfoto: elk bezoek een van de drie ---- */
+  const fotos = ['ana1.jpg', 'ana2.jpg', 'ana3.jpg'];
+  const gekozenFoto = fotos[Math.floor(Math.random() * fotos.length)];
+  el('pf').src = gekozenFoto;
 
   /* ---- 1. Chat afspelen: typindicator, dan bericht ---- */
   const berichten = [
@@ -240,6 +256,7 @@
     ["Te snel te close", "Iemand die je niet kent doet meteen alsof jullie een bijzondere band hebben."],
     ["Smoes + geheimhouding", "\"In het buitenland\", \"camera kapot\" en \"vertel het aan niemand\" voorkomen controle."],
     ["Vraagt om naar e-mail/WhatsApp te gaan", "Van het platform af praten laat moderatie en beveiliging buiten beeld."],
+    ["Nep-verificatiebadge", "Het blauwe vinkje naast haar naam ziet er officieel uit, maar zegt niets over wie iemand echt is."],
     ["Tijdsdruk", "De aftelklok en \"verloopt vandaag\" jagen je op zodat je niet nadenkt."]
   ];
   let gevonden = 0;
