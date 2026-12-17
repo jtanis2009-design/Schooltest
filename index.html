@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"> <!-- niet vindbaar via zoekmachines -->
+<title>Oefenmailbox</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf0; color: #1d2529; font: 16px/1.6 system-ui, sans-serif; }
+  .balk { background: #24404a; color: #fff; padding: 12px 20px; }
+  .mail { max-width: 680px; margin: 28px auto; padding: 28px; background: #fff; border: 1px solid #cdd5d9; }
+  h1 { margin: 0 0 18px; font-size: 1.4rem; line-height: 1.3; }
+  .afzender { display: flex; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #dde3e6; }
+  .avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #a8324a; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .adres { color: #55636a; font-size: .9rem; overflow-wrap: anywhere; }
+  a { color: #a8324a; font-weight: 600; overflow-wrap: anywhere; }
+  .klein { color: #55636a; font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="balk"><strong>Oefenmailbox</strong> | Postvak IN</div>
+
+<!-- DE NEPMAIL. Alle namen zijn verzonnen; .example-adressen kunnen niet echt bestaan. -->
+<main class="mail">
+  <h1>Sanne heeft je een privébericht gestuurd (verloopt vandaag)</h1>
+
+  <div class="afzender">
+    <div class="avatar" aria-hidden="true">S</div>
+    <div>
+      <strong>Sanne via Vonkmatch</strong>
+      <!-- Red flag: dit domein is anders dan het domein in de link hieronder -->
+      <div class="adres">sanne@vonkmatch-berichten24.example</div>
+      <div class="adres">aan: jou</div>
+    </div>
+  </div>
+
+  <!-- Red flags: algemene aanhef, snel heel persoonlijk, smoes, haast, taalfout -->
+  <p>Hoi jij,</p>
+  <p>Ik kwam je profiel tegen en moest meteen glimlachen. Normaal stuur ik nooit
+     als eerste een bericht, maar bij jou voelt het anders. Alsof we elkaar al jaren kennen.</p>
+  <p>Ik werk nu tijdelijk in het buitenland en mijn camera is kapot, dus bellen lukt helaas niet.
+     Ik heb wel een paar foto's en een berichtje voor je klaargezet:</p>
+
+  <!-- Red flag: de tekst van de link is anders dan waar de link echt heen gaat -->
+  <p><a href="profiel.html">https://vonkmatch.example/berichten/sanne</a></p>
+
+  <p>Wil je vandaag nog kijken? Daarna word het bericht automatisch verwijderd.
+     Vertel het nog even aan niemand, ik ben een beetje verlegen.</p>
+  <p>Liefs,<br>Sanne</p>
+
+  <p class="klein">Je ontvangt deze e-mail omdat je een account hebt bij Vonkmatch.</p>
+</main>
+</body>
+</html>

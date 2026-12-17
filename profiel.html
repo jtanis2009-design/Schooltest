@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Extra slot op de deur: de browser blokkeert elk verzoek en elke formulierverzending -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Vonkmatch | Nieuw bericht</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f8e9e6; color: #2c1a1e; font: 16px/1.6 system-ui, sans-serif; }
+
+  /* De nepsite */
+  #nepsite { max-width: 460px; margin: 0 auto; padding: 32px 20px; }
+  .logo { color: #a8324a; font-size: 1.5rem; font-weight: 800; }
+  .kaart { margin-top: 20px; padding: 26px; background: #fff; border-radius: 14px; }
+  .kaart h1 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; }
+  .timer { color: #a8324a; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .let-op { margin: 14px 0 0; color: #7a6a6e; font-size: .8rem; text-align: center; }
+  label { display: block; margin-top: 16px; font-weight: 600; }
+  input { width: 100%; margin-top: 4px; padding: 11px; border: 1px solid #947a80; border-radius: 8px; font: inherit; }
+  button { margin-top: 22px; padding: 13px 20px; border: 0; border-radius: 8px; background: #a8324a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  form button { width: 100%; }
+  :focus-visible { outline: 3px solid #1c6b8a; outline-offset: 2px; }
+
+  /* De uitleg na het verzenden */
+  #uitleg { min-height: 100vh; background: #fff; color: #161616; }
+  .alarm { padding: 40px 20px; background: #ffd000; border-bottom: 10px solid #161616; }
+  .alarm > *, .inhoud { max-width: 760px; margin-inline: auto; }
+  .alarm h1 { margin-block: 0 12px; font-size: clamp(1.7rem, 6vw, 2.9rem); line-height: 1.1; }
+  .alarm h1:focus { outline: none; }
+  .alarm p { margin-block: 0; font-size: 1.1rem; }
+  .inhoud { padding: 12px 20px 48px; }
+  .inhoud h2 { margin: 32px 0 8px; font-size: 1.4rem; line-height: 1.3; }
+  .inhoud h3 { margin: 18px 0 4px; font-size: 1.05rem; }
+  .inhoud ul { margin: 0; padding-left: 22px; }
+  .inhoud li { margin-bottom: 8px; }
+  .inhoud button { background: #161616; }
+</style>
+</head>
+<body>
+
+<!-- DEEL 1: de nepsite -->
+<main id="nepsite">
+  <div class="logo">Vonkmatch</div>
+  <div class="kaart">
+    <h1>Sanne wacht op je antwoord</h1>
+    <p>Bevestig wie je bent om haar foto's en bericht te openen.
+       Nog <span class="timer" id="timer">09:59</span> beschikbaar.</p>
+
+    <!-- Velden hebben geen "name" en er is geen "action": er valt niets te versturen -->
+    <form id="formulier" autocomplete="off">
+      <label for="naam">Username</label>
+      <input id="naam" required maxlength="40" placeholder="bijv. BlauwePinguin">
+      <label for="mail">email</label>
+      <input id="mail" type="email" required maxlength="80" placeholder="test@voorbeeld.example">
+      <button>Bericht openen</button>
+      <p class="let-op">Oefenpagina: gebruik verzonnen gegevens, geen echt wachtwoord.</p>
+    </form>
+  </div>
+</main>
+
+<!-- DEEL 2: de uitleg, pas zichtbaar na het verzenden -->
+<main id="uitleg" hidden>
+  <div class="alarm">
+    <h1 id="titel" tabindex="-1">EDUCATIEVE SIMULATIE / SECURITY AWARENESS</h1>
+    <p>Sanne bestaat niet en Vonkmatch ook niet. Je gegevens zijn <strong>niet</strong> opgeslagen
+       of verstuurd. Bij een echte oplichter was dat nu wel gebeurd.</p>
+  </div>
+
+  <div class="inhoud">
+    <h2>1. Waaraan kon je het zien?</h2>
+    <h3>In de e-mail</h3>
+    <ul>
+      <li><strong>Vreemde afzender:</strong> de mail kwam van <em>vonkmatch-berichten24.example</em>, maar de link noemde <em>vonkmatch.example</em>.</li>
+      <li><strong>Misleidende link:</strong> de tekst van de link was anders dan de pagina waar je echt uitkwam.</li>
+      <li><strong>Geen naam:</strong> er stond "Hoi jij". Zo'n mail kan naar duizenden mensen tegelijk gaan.</li>
+      <li><strong>Te snel te lief:</strong> iemand die je niet kent, doet alsof jullie een bijzondere band hebben.</li>
+      <li><strong>Smoes:</strong> "in het buitenland" en "camera kapot", zodat je niet kunt zien wie het is.</li>
+      <li><strong>Haast en geheimhouding:</strong> je moest vandaag kijken en het aan niemand vertellen.</li>
+      <li><strong>Taalfout:</strong> "word het bericht" moet "wordt het bericht" zijn. Let op: veel nepmails hebben géén fouten.</li>
+    </ul>
+    <h3>Op de website</h3>
+    <ul>
+      <li><strong>Eerst gegevens geven:</strong> je moest iets invullen voordat je iets te zien kreeg.</li>
+      <li><strong>Aftellende klok:</strong> die is er alleen om je op te jagen.</li>
+      <li><strong>Geen informatie over het bedrijf:</strong> geen contactgegevens en geen privacyverklaring.</li>
+    </ul>
+
+    <h2>2. Wat zijn de risico's?</h2>
+    <p><strong>Catfishing</strong> is je voordoen als iemand anders om vertrouwen te winnen.
+       Dat is een vorm van <strong>social engineering</strong>: mensen misleiden in plaats van computers hacken.</p>
+    <ul>
+      <li><strong>Geld kwijtraken:</strong> na een tijd komt er een zielig verhaal en een vraag om geld.</li>
+      <li><strong>Chantage:</strong> privéfoto's of geheimen worden tegen je gebruikt.</li>
+      <li><strong>Accounts kwijtraken:</strong> een wachtwoord dat je vaker gebruikt, past ook op je andere accounts.</li>
+      <li><strong>Identiteitsfraude:</strong> iemand doet zich met jouw gegevens voor als jou.</li>
+      <li><strong>Meer nepberichten:</strong> met je naam en e-mailadres wordt de volgende mail geloofwaardiger.</li>
+    </ul>
+
+    <h2>3. Hoe bescherm je jezelf?</h2>
+    <ul>
+      <li><strong>Stop even.</strong> Haast in een bericht is juist een reden om te wachten.</li>
+      <li><strong>Controleer de link.</strong> Houd je muis erop (of je vinger erop gedrukt) en lees het echte adres.</li>
+      <li><strong>Ga zelf naar de site.</strong> Typ het adres in of gebruik de app, niet de link in de mail.</li>
+      <li><strong>Controleer de persoon.</strong> Vraag om te videobellen en zoek de profielfoto op. Ook beeld kan nep zijn, dus blijf opletten.</li>
+      <li><strong>Stuur nooit</strong> geld, codes, een kopie van je ID of privéfoto's naar iemand die je alleen online kent.</li>
+      <li><strong>Beveilig je accounts.</strong> Gebruik overal een ander wachtwoord en zet tweestapsverificatie aan.</li>
+    </ul>
+    <h3>Toch iets ingevuld op een echte nepsite?</h3>
+    <p>Verander meteen je wachtwoord. Bel je bank als het om geld of bankgegevens gaat.
+       Bewaar de berichten als bewijs, vertel het aan iemand die je vertrouwt en meld het bij de
+       Fraudehelpdesk of de politie. Je hoeft je niet te schamen: dit kan iedereen overkomen.</p>
+
+    <button type="button" id="opnieuw">Simulatie opnieuw starten</button>
+  </div>
+</main>
+
+<script>
+  const el = id => document.getElementById(id);
+
+  // Nepklok: alleen voor de druk, er gebeurt niets als hij op 0 staat
+  let seconden = 599;
+  const klok = setInterval(() => {
+    seconden = Math.max(0, seconden - 1);
+    el('timer').textContent =
+      String(Math.floor(seconden / 60)).padStart(2, '0') + ':' + String(seconden % 60).padStart(2, '0');
+  }, 1000);
+
+  // Verzenden: niets lezen, niets opslaan, niets versturen. Alleen de uitleg tonen.
+  el('formulier').addEventListener('submit', e => {
+    e.preventDefault();        // houdt de echte verzending tegen
+    e.target.reset();          // wist de ingevulde tekst direct
+    clearInterval(klok);
+    el('nepsite').hidden = true;
+    el('uitleg').hidden = false;
+    document.title = 'Educatieve simulatie | Security awareness';
+    scrollTo(0, 0);
+    el('titel').focus();       // schermlezers lezen de melding meteen voor
+  });
+
+  el('opnieuw').addEventListener('click', () => { location.reload(); });
+</script>
+</body>
+</html>
